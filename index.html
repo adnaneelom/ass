@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sooqy | سوقك الذكي</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Sooqy</h1>
+        <p>تطبيق سوق بسيط لعرض المنتجات وإدارتها.</p>
+      </div>
+      <button id="themeToggle" aria-label="تبديل الثيم">🌓</button>
+    </header>
+
+    <main class="container">
+      <section class="panel controls">
+        <h2>إضافة منتج</h2>
+        <form id="productForm">
+          <input id="name" type="text" placeholder="اسم المنتج" required />
+          <input id="price" type="number" min="1" placeholder="السعر" required />
+          <select id="category" required>
+            <option value="">اختر التصنيف</option>
+            <option>إلكترونيات</option>
+            <option>ملابس</option>
+            <option>منزل</option>
+            <option>رياضة</option>
+          </select>
+          <button type="submit">إضافة</button>
+        </form>
+      </section>
+
+      <section class="panel controls">
+        <h2>بحث وتصفية</h2>
+        <input id="searchInput" type="search" placeholder="ابحث بالاسم..." />
+        <select id="filterCategory">
+          <option value="all">كل التصنيفات</option>
+          <option>إلكترونيات</option>
+          <option>ملابس</option>
+          <option>منزل</option>
+          <option>رياضة</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>المنتجات</h2>
+          <span id="productsCount">0 منتج</span>
+        </div>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+    </main>
+
+    <template id="productTemplate">
+      <article class="product-card">
+        <div>
+          <h3 class="product-name"></h3>
+          <p class="product-category"></p>
+        </div>
+        <div class="product-footer">
+          <strong class="product-price"></strong>
+          <button class="delete-btn" type="button">حذف</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
